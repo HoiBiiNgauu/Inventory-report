@@ -1,0 +1,25 @@
+{
+  "columns": {
+    "month": "period",
+    "sku": "sku",
+    "name": "sku_name",
+    "cat": "category",
+    "wh": "warehouse",
+    "qty_open": "opening_qty",
+    "qty_in": "received_qty",
+    "qty_out": "issued_qty",
+    "qty_close": "closing_qty",
+    "cost": "unit_cost"
+  },
+  "unit_column": "unit",
+  "unit_map": { "pcs": 1, "box": 12, "ea": 1 },
+  "quantity_columns": ["opening_qty", "received_qty", "issued_qty", "closing_qty"],
+  "cost_column": "unit_cost",
+  "category_column": "category",
+  "category_map": {
+    "beverage": "Beverage",
+    "beverages": "Beverage",
+    "snack": "Snack",
+    "snacks": "Snack"
+  }
+}

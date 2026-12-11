@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory pipeline console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4M3 17l9 4 9-4"/></svg>
+      <span data-i18n="app.title">Inventory pipeline console</span>
+    </div>
+    <p class="run-status" id="run-status" role="status" aria-live="polite"></p>
+    <div class="topbar-actions">
+      <button type="button" class="btn primary" id="btn-run" aria-keyshortcuts="R">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-label" data-i18n="action.run">Run pipeline</span>
+      </button>
+      <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav" aria-label="Screens">
+      <a href="#pipeline" data-screen="pipeline" aria-keyshortcuts="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v4H4zM15 6h5v4h-5zM9.5 16h5v4h-5zM9 8h6M6.5 10v3h11v-3M12 13v3"/></svg>
+        <span data-i18n="nav.pipeline">Pipeline</span>
+      </a>
+      <a href="#quality" data-screen="quality" aria-keyshortcuts="2">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-3M12 15V8M16 15v-5"/></svg>
+        <span data-i18n="nav.quality">Data quality</span>
+      </a>
+      <p class="nav-keys" data-i18n="nav.keys">Keys: R run · 1 Pipeline · 2 Data quality · Esc close</p>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="screen" id="screen-pipeline" aria-labelledby="h-pipeline">
+        <div class="screen-head">
+          <div>
+            <h1 id="h-pipeline" data-i18n="pipeline.title">Pipeline</h1>
+            <p class="lead" id="pipeline-lead"></p>
+          </div>
+          <button type="button" class="btn" id="btn-save" disabled data-i18n="action.save">Save to reports/</button>
+        </div>
+        <form class="controls" id="controls" aria-label="Run options">
+          <fieldset class="sources">
+            <legend data-i18n="pipeline.sources">Sources</legend>
+            <div id="source-list" class="source-list"></div>
+          </fieldset>
+          <label class="switch">
+            <input type="checkbox" id="opt-dedup" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span data-i18n="pipeline.dedup">Remove duplicate rows</span>
+          </label>
+        </form>
+        <div id="pipe-error" class="alert" role="alert" hidden></div>
+        <div class="tiles" id="pipe-tiles"></div>
+        <div class="flow-scroll">
+          <div class="flow" id="flow">
+            <svg class="flow-lines" id="flow-lines" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-quality" aria-labelledby="h-quality" hidden>
+        <div class="screen-head">
+          <div>
+            <h1 id="h-quality" data-i18n="quality.title">Data quality</h1>
+            <p class="lead" data-i18n="quality.lead">The engine's profile of each table, with the rows behind every flag.</p>
+          </div>
+          <button type="button" class="btn" id="btn-all-rows" data-i18n="action.viewRows" hidden>View all rows</button>
+        </div>
+        <div class="tabs" role="tablist" id="quality-tabs" data-i18n-aria="quality.tables" aria-label="Tables"></div>
+        <div id="quality-body" role="tabpanel"></div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="panel" id="panel" role="dialog" aria-labelledby="panel-title" hidden>
+    <header class="panel-head">
+      <div>
+        <p class="panel-kicker" id="panel-kicker"></p>
+        <h2 id="panel-title" tabindex="-1"></h2>
+      </div>
+      <button type="button" class="icon-btn" id="panel-close" data-i18n-aria="action.close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <header class="drawer-head">
+      <div>
+        <h2 id="drawer-title" tabindex="-1"></h2>
+        <p class="drawer-sub" id="drawer-sub"></p>
+        <p class="drawer-help" id="drawer-help"></p>
+      </div>
+      <div class="drawer-actions">
+        <label class="switch" id="reveal-wrap" hidden>
+          <input type="checkbox" id="opt-reveal">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span data-i18n="drawer.reveal">Show sensitive values</span>
+        </label>
+        <button type="button" class="icon-btn" id="drawer-close" data-i18n-aria="action.close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="vt" id="vt" tabindex="0" role="table">
+      <div class="vt-head" id="vt-head" role="row"></div>
+      <div class="vt-body" id="vt-body"></div>
+    </div>
+  </section>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

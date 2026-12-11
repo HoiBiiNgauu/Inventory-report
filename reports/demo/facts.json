@@ -1,0 +1,293 @@
+{
+  "facts": {
+    "decomp.avg_qty_per_sku": {
+      "id": "decomp.avg_qty_per_sku",
+      "label": "Avg closing qty per SKU",
+      "value": 207.333333,
+      "unit": "pcs",
+      "provenance": {
+        "step": "decompose",
+        "formula": "total_closing_qty / n_sku",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "decomp.avg_value_per_unit": {
+      "id": "decomp.avg_value_per_unit",
+      "label": "Avg value per unit (weighted cost)",
+      "value": 8.117363,
+      "unit": "currency",
+      "provenance": {
+        "step": "decompose",
+        "formula": "total_value / total_qty",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "decomp.n_sku": {
+      "id": "decomp.n_sku",
+      "label": "Number of SKUs",
+      "value": 6.0,
+      "unit": "count",
+      "provenance": {
+        "step": "decompose",
+        "formula": "distinct(sku)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "decomp.total_inventory_value": {
+      "id": "decomp.total_inventory_value",
+      "label": "Total inventory value",
+      "value": 10098.0,
+      "unit": "currency",
+      "provenance": {
+        "step": "decompose",
+        "formula": "n_sku * avg_qty_per_sku * avg_value_per_unit",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "forecast.horizon": {
+      "id": "forecast.horizon",
+      "label": "Forecast horizon (periods)",
+      "value": 1.0,
+      "unit": "count",
+      "provenance": {
+        "step": "forecast",
+        "formula": "parameter",
+        "source_rows": 27,
+        "scope": ""
+      }
+    },
+    "forecast.stockout_risk_sku_count": {
+      "id": "forecast.stockout_risk_sku_count",
+      "label": "SKUs at stockout risk",
+      "value": 5.0,
+      "unit": "count",
+      "provenance": {
+        "step": "forecast",
+        "formula": "projected_closing < safety_stock",
+        "source_rows": 27,
+        "scope": "next period"
+      }
+    },
+    "forecast.total_next_issued": {
+      "id": "forecast.total_next_issued",
+      "label": "Total next-period issued_qty",
+      "value": 1583.25,
+      "unit": "pcs",
+      "provenance": {
+        "step": "forecast",
+        "formula": "sum(issued_qty forecast, method=holt, growth=0%)",
+        "source_rows": 27,
+        "scope": "next period"
+      }
+    },
+    "kpi.dead_stock_sku_count": {
+      "id": "kpi.dead_stock_sku_count",
+      "label": "Dead-stock SKUs (zero issues)",
+      "value": 1.0,
+      "unit": "count",
+      "provenance": {
+        "step": "kpis",
+        "formula": "count(sku where sum(issued_qty)=0)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.overall_days_of_supply": {
+      "id": "kpi.overall_days_of_supply",
+      "label": "Overall days of supply",
+      "value": 10.185413,
+      "unit": "days",
+      "provenance": {
+        "step": "kpis",
+        "formula": "30 * avg_qty / issued_qty",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.overall_turnover": {
+      "id": "kpi.overall_turnover",
+      "label": "Overall inventory turnover",
+      "value": 1.997527,
+      "unit": "ratio",
+      "provenance": {
+        "step": "kpis",
+        "formula": "COGS / avg_inventory_value",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.period_count": {
+      "id": "kpi.period_count",
+      "label": "Distinct periods",
+      "value": 3.0,
+      "unit": "count",
+      "provenance": {
+        "step": "kpis",
+        "formula": "distinct(period)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.sku_count": {
+      "id": "kpi.sku_count",
+      "label": "Distinct SKUs",
+      "value": 6.0,
+      "unit": "count",
+      "provenance": {
+        "step": "kpis",
+        "formula": "distinct(sku)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.total_cogs": {
+      "id": "kpi.total_cogs",
+      "label": "Total COGS",
+      "value": 20998.0,
+      "unit": "currency",
+      "provenance": {
+        "step": "kpis",
+        "formula": "sum(issued_qty * unit_cost)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.total_inventory_value": {
+      "id": "kpi.total_inventory_value",
+      "label": "Total inventory value (closing)",
+      "value": 10098.0,
+      "unit": "currency",
+      "provenance": {
+        "step": "kpis",
+        "formula": "sum(closing_qty * unit_cost)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "kpi.total_issued_qty": {
+      "id": "kpi.total_issued_qty",
+      "label": "Total issued quantity",
+      "value": 4072.0,
+      "unit": "pcs",
+      "provenance": {
+        "step": "kpis",
+        "formula": "sum(issued_qty)",
+        "source_rows": 27,
+        "scope": "all"
+      }
+    },
+    "pareto.top1_share_pct": {
+      "id": "pareto.top1_share_pct",
+      "label": "Top item share",
+      "value": 56.090373,
+      "unit": "pct",
+      "provenance": {
+        "step": "pareto",
+        "formula": "top item / grand total",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "pareto.total_items": {
+      "id": "pareto.total_items",
+      "label": "Total items ranked",
+      "value": 6.0,
+      "unit": "count",
+      "provenance": {
+        "step": "pareto",
+        "formula": "distinct(dim)",
+        "source_rows": 27,
+        "scope": "sku"
+      }
+    },
+    "pareto.vital_few_count": {
+      "id": "pareto.vital_few_count",
+      "label": "Vital-few sku count (>=80% of issued_qty)",
+      "value": 3.0,
+      "unit": "count",
+      "provenance": {
+        "step": "pareto",
+        "formula": "items until cumulative share >= 80%",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "pareto.vital_few_share_pct": {
+      "id": "pareto.vital_few_share_pct",
+      "label": "Vital-few share of total",
+      "value": 92.804519,
+      "unit": "pct",
+      "provenance": {
+        "step": "pareto",
+        "formula": "sum(vital few) / grand total",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "variance.metric": {
+      "id": "variance.metric",
+      "label": "Variance metric: issued_qty",
+      "value": 0.0,
+      "unit": "issued_qty",
+      "provenance": {
+        "step": "variance",
+        "formula": "actual vs plan",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "variance.total_actual": {
+      "id": "variance.total_actual",
+      "label": "Total actual",
+      "value": 4072.0,
+      "unit": "issued_qty",
+      "provenance": {
+        "step": "variance",
+        "formula": "sum(actual)",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "variance.total_delta": {
+      "id": "variance.total_delta",
+      "label": "Total delta (actual - plan)",
+      "value": 122.0,
+      "unit": "issued_qty",
+      "provenance": {
+        "step": "variance",
+        "formula": "actual - plan",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "variance.total_delta_pct": {
+      "id": "variance.total_delta_pct",
+      "label": "Total delta %",
+      "value": 3.088608,
+      "unit": "pct",
+      "provenance": {
+        "step": "variance",
+        "formula": "delta / plan * 100",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    },
+    "variance.total_plan": {
+      "id": "variance.total_plan",
+      "label": "Total plan",
+      "value": 3950.0,
+      "unit": "issued_qty",
+      "provenance": {
+        "step": "variance",
+        "formula": "sum(plan)",
+        "source_rows": 27,
+        "scope": "issued_qty"
+      }
+    }
+  },
+  "count": 24
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "period": "2026-08",
+    "sku": "SKU201",
+    "sku_name": "Green Tea",
+    "category": "Beverage",
+    "warehouse": "HN",
+    "supplier": null,
+    "opening_qty": 100,
+    "received_qty": 50,
+    "issued_qty": 10,
+    "closing_qty": 140,
+    "unit_cost": 4
+  },
+  {
+    "period": "2026-08",
+    "sku": "SKU202",
+    "sku_name": "Seaweed",
+    "category": "Snack",
+    "warehouse": "HN",
+    "supplier": null,
+    "opening_qty": 20,
+    "received_qty": 30,
+    "issued_qty": "12 pcs",
+    "closing_qty": 38,
+    "unit_cost": 7
+  }
+]

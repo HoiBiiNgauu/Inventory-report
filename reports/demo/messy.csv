@@ -1,0 +1,3 @@
+month,sku,name,cat,wh,qty_open,qty_in,qty_out,qty_close,unit,cost
+2026-08,SKU201,Green Tea,Beverage,HN,100,50,10,140,pcs,4
+2026-08,SKU202,Seaweed,Snack,HN,20,30,12 pcs,38,pcs,7

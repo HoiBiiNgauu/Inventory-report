@@ -1,0 +1,52 @@
+# Data-governance policy for the inventory-report pipeline (Part 1 & Part 4).
+#
+# STATUS: advisory. The engine binary does not yet enforce this file; it is the
+# rule-set a data engineer and Claude follow. Treat "do_not_send" as binding:
+# the whole point of the pipeline is that the model sees aggregated FACTS, not
+# raw sensitive rows.
+
+# Only these directories may be read by the pipeline / connectors.
+allowed_read_paths:
+  - data/samples
+  - data/mappings
+  - data/config
+  - reports
+
+# Classify every column before anything is shared or sent to a model.
+column_classification:
+  public:            # safe to show and to send to the model
+    - period
+    - sku
+    - sku_name
+    - category
+    - warehouse
+    - opening_qty
+    - received_qty
+    - issued_qty
+    - closing_qty
+  sensitive_cost:    # unit economics / margins — internal only
+    - unit_cost
+  pii: []            # none in this dataset. Add customer/employee fields here.
+
+# How each sensitive class is handled when a report leaves its trust boundary.
+masking:
+  sensitive_cost: index_to_baseline   # share an index vs a baseline, not absolute cost
+  pii: redact
+
+# Which classes may appear in a report at each audience level.
+sharing:
+  internal:          # leadership / finance inside the company
+    - public
+    - sensitive_cost
+  external:          # partners / public — cost figures never leave
+    - public
+
+# What the AI agent may and may not receive.
+ai_exposure:
+  send_to_model:
+    - aggregated facts manifest (facts.json)   # numbers with provenance, not raw rows
+    - structure reports (ingest)
+    - data-quality reports (profile)
+  do_not_send:
+    - raw per-transaction rows carrying unit_cost, unless a task explicitly needs them
+    - any future PII columns

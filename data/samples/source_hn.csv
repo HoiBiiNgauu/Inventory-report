@@ -1,0 +1,20 @@
+month,sku,name,cat,wh,qty_open,qty_in,qty_out,qty_close,unit,cost
+2026-08,SKU001,Cola 330ml,Beverage,HN,100,200,250,50,pcs,5
+2026-08,SKU001,Cola 330ml,Beverage,HN,100,200,250,50,pcs,5
+2026-08,SKU002,Orange Juice 1L,beverages,HN,50,50,40,60,pcs,20
+2026-08,SKU003,Potato Chips,Snack,HN,80,120,150,50,pcs,8
+2026-08,SKU004,Choco Bar,snacks,HN,30,40,20,50,pcs,12
+2026-08,SKU005,Mineral Water 500ml,Beverage,HN,200,300,400,100,pcs,3
+2026-08,SKU006,Rice Cracker,snacks,HN,40,0,,40,pcs,6
+2026-09,SKU001,Cola 330ml,Beverage,HN,50,300,280,70,pcs,5
+2026-09,SKU002,Orange Juice 1L,beverages,HN,60,40,50,50,pcs,20
+2026-09,SKU003,Potato Chips,Snack,HN,50,150,160,40,pcs,8
+2026-09,SKU004,Choco Bar,snacks,HN,50,30,25,55,pcs,12
+2026-09,SKU005,Mineral Water 500ml,Beverage,HN,100,350,420,30,pcs,3
+2026-09,SKU006,Rice Cracker,snacks,HN,40,pending,0,40,pcs,6
+2026-10,SKU001,Cola 330ml,Beverage,HN,70,300,300,70,pcs,5
+2026-10,SKU002,Orange Juice 1L,beverages,HN,50,60,55,55,pcs,20
+2026-10,SKU003,Potato Chips,Snack,HN,40,180,170,50,pcs,8
+2026-10,SKU004,Choco Bar,snacks,HN,55,20,30,45,pcs,12
+2026-10,SKU005,Mineral Water 500ml,Beverage,HN,30,500,480,50,pcs,3
+2026-10,SKU006,Rice Cracker,snacks,HN,40,0,0,40,pcs,6

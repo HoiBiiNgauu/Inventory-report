@@ -1,0 +1,7 @@
+period,category,metric,plan_value
+2026-08,Beverage,issued_qty,900
+2026-08,Snack,issued_qty,300
+2026-09,Beverage,issued_qty,1000
+2026-09,Snack,issued_qty,320
+2026-10,Beverage,issued_qty,1100
+2026-10,Snack,issued_qty,330

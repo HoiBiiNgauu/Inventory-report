@@ -1,0 +1,29 @@
+   Compiling invrep v0.1.0 (C:\Users\DUC\Desktop\New folder\inventory-report\engine)
+    Finished `release` profile [optimized] target(s) in 11.34s
+     Running tests\demo.rs (target\release\build\invrep/2366e8d9502c5163\out\demo-2366e8d9502c5163.exe)
+
+running 20 tests
+test known_gaps::impossible_stock_figures_flow_into_facts ... ok
+test guarantees::messy_data_is_flagged_by_profile_without_crashing ... ok
+test known_gaps::blank_sku_is_counted_as_a_product ... ok
+test known_gaps::impossible_and_unparsed_periods_pass_normalize ... ok
+test known_gaps::unknown_unit_is_treated_as_pieces ... ok
+test known_gaps::text_in_a_quantity_column_is_counted_as_zero ... ok
+test guarantees::every_fact_carries_provenance ... ok
+test known_gaps::literal_numbers_in_a_report_bypass_verify ... ok
+test guarantees::gui_server_runs_the_same_pipeline_as_the_cli ... ok
+test guarantees::gate_blocks_an_invented_fact ... ok
+test guarantees::clean_report_verifies_and_renders_with_real_values ... ok
+test known_gaps::forecast_stock_position_depends_on_input_order ... ok
+test known_gaps::monthly_review_template_fails_its_own_gate ... ok
+test guarantees::what_if_parameters_move_the_forecast_as_specified ... ok
+test guarantees::shipped_templates_cite_only_real_facts ... ok
+test guarantees::facts_are_byte_identical_across_full_reruns ... ok
+test known_gaps::unknown_option_values_fall_back_silently ... ok
+test guarantees::pipeline_on_samples_reproduces_hand_checked_numbers ... ok
+test guarantees::bad_inputs_fail_with_clear_errors_not_crashes ... ok
+scale: 1000 SKUs, 24000 rows, normalize+merge+facts in 2.10s
+test guarantees::scale_run_matches_independent_totals ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.30s
+

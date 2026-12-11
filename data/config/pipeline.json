@@ -1,0 +1,17 @@
+{
+  "_about": "Sources the GUI (invrep serve) runs. Paths are relative to the project root and must sit inside governance.yaml allowed_read_paths.",
+  "sources": [
+    {
+      "name": "Hanoi warehouse",
+      "path": "data/samples/source_hn.csv",
+      "map": "data/mappings/map_hn.json"
+    },
+    {
+      "name": "Singapore warehouse",
+      "path": "data/samples/source_sg.json",
+      "map": "data/mappings/map_sg.json"
+    }
+  ],
+  "plan": "data/config/plan.csv",
+  "dedup": true
+}

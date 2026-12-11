@@ -1,0 +1,35 @@
+[package]
+name = "invrep"
+version = "0.1.0"
+edition = "2021"
+description = "Inventory reporting engine: deterministic data->report pipeline (the calculations the LLM is not allowed to invent)."
+
+[[bin]]
+name = "invrep"
+path = "src/main.rs"
+
+[features]
+# .xlsx support pulls in calamine -> zip -> windows-sys, which needs a full
+# MinGW/MSVC toolchain (dlltool/link.exe). Off by default so the engine builds
+# with only the self-contained Rust GNU toolchain. CSV + JSON cover multi-format.
+default = []
+xlsx = ["dep:calamine"]
+
+[dependencies]
+# default-features = false drops clap's color (anstyle-wincon -> windows-sys).
+clap = { version = "4", default-features = false, features = [
+    "derive",
+    "std",
+    "help",
+    "usage",
+    "error-context",
+    "suggestions",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+anyhow = "1"
+calamine = { version = "0.26", optional = true }
+
+[profile.release]
+opt-level = 3

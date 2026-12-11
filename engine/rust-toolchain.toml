@@ -1,0 +1,6 @@
+# This project builds with the self-contained GNU toolchain so it links without
+# a separate Visual Studio / MinGW install. The default build is pure-Rust
+# (CSV + JSON). For .xlsx support (`--features xlsx`) you need a full toolchain
+# with dlltool/link.exe (MSVC Build Tools or MinGW-w64 binutils).
+[toolchain]
+channel = "stable-x86_64-pc-windows-gnu"

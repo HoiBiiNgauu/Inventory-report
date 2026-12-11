@@ -1,0 +1,12 @@
+# Rust build output
+engine/target/
+
+# Generated pipeline artifacts (reproducible from sources)
+reports/*.json
+reports/draft_*.md
+reports/final_*.md
+reports/report_test.md
+
+# OS / editor
+Thumbs.db
+.DS_Store

@@ -1,0 +1,11 @@
+[
+  { "period": "08/2026", "item_code": "SKU003", "item_name": "Potato Chips", "category": "Snacks", "location": "SG", "opening": 20, "inflow": 60, "outflow": 55, "closing": 25, "uom": "EA", "unit_price": 8 },
+  { "period": "08/2026", "item_code": "SKU004", "item_name": "Choco Bar", "category": "Snacks", "location": "SG", "opening": 10, "inflow": 30, "outflow": 25, "closing": 15, "uom": "EA", "unit_price": 12 },
+  { "period": "08/2026", "item_code": "SKU005", "item_name": "Mineral Water 500ml", "category": "Beverages", "location": "SG", "opening": 10, "inflow": 20, "outflow": 25, "closing": 5, "uom": "BOX", "unit_price": 36 },
+  { "period": "09/2026", "item_code": "SKU003", "item_name": "Potato Chips", "category": "Snacks", "location": "SG", "opening": 25, "inflow": 70, "outflow": 60, "closing": 35, "uom": "EA", "unit_price": 8 },
+  { "period": "09/2026", "item_code": "SKU004", "item_name": "Choco Bar", "category": "Snacks", "location": "SG", "opening": 15, "inflow": 20, "outflow": 18, "closing": 17, "uom": "EA", "unit_price": 12 },
+  { "period": "09/2026", "item_code": "SKU005", "item_name": "Mineral Water 500ml", "category": "Beverages", "location": "SG", "opening": 5, "inflow": 30, "outflow": 28, "closing": 7, "uom": "BOX", "unit_price": 36 },
+  { "period": "10/2026", "item_code": "SKU003", "item_name": "Potato Chips", "category": "Snacks", "location": "SG", "opening": 35, "inflow": 50, "outflow": 70, "closing": 15, "uom": "EA", "unit_price": 8 },
+  { "period": "10/2026", "item_code": "SKU004", "item_name": "Choco Bar", "category": "Snacks", "location": "SG", "opening": 17, "inflow": 25, "outflow": 30, "closing": 12, "uom": "EA", "unit_price": 12 },
+  { "period": "10/2026", "item_code": "SKU005", "item_name": "Mineral Water 500ml", "category": "Beverages", "location": "SG", "opening": 7, "inflow": 25, "outflow": 29, "closing": 3, "uom": "BOX", "unit_price": 36 }
+]
